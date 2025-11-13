@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BookingForm from "../components/BookingForm";
+---
+
+<Layout>
+  <section class="min-h-screen flex items-center justify-center p-6">
+    <BookingForm client:load />
+  </section>
+</Layout>

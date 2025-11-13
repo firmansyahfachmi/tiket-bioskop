@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AuthForm from "../components/AuthForm";
+---
+
+<Layout>
+  <section class="min-h-screen grid grid-cols-1 md:grid-cols-2">
+    <div class="bg-[#0f0f10] text-white flex items-center justify-center p-8">
+      <div class="w-full max-w-lg">
+        
+        <p class="text-white mb-6 font-bold text-3xl">
+          Selamat datang kembali! Silakan login untuk melanjutkan
+        </p>
+        <AuthForm client:load />
+      </div>
+    </div>
+    <div
+      class="bg-gradient-to-br from-red-600 to-red-700 text-white flex items-center justify-center p-8"
+    >
+      <div class="max-w-xl text-center">
+        <div class="text-6xl mb-6">🎫</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">
+          Booking Tiket Bioskop Jadi Mudah
+        </h2>
+        <p class="text-white/90 mb-6">
+          Pesan tiket favoritmu, dapatkan QR Code langsung, dan nikmati
+          pengalaman menonton yang tak terlupakan
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

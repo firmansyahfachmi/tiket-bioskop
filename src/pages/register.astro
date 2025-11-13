@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro'
+import AuthForm from '../components/AuthForm'
+---
+
+<Layout>
+  <section class="min-h-screen flex items-center justify-center p-8 bg-[#0f0f10]">
+    <div class="w-full max-w-lg text-white">
+    
+      <p class="text-white mb-6 font-bold text-4xl">Buat akun baru untuk mulai booking tiket bioskop</p>
+      <AuthForm initialMode="register" client:load />
+    </div>
+  </section>
+</Layout>

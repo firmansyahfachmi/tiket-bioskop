@@ -1,22 +1,71 @@
+---
+import "../styles/global.css";
+import Topbar from "../components/Topbar";
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Tiket Bioskop</title>
+  </head>
+  <body class="bg-[#0f0f10]">
+    <Topbar client:load />
+    <div id="app-layout" class="min-h-screen flex">
+      <aside
+        id="sidebar"
+        class="hidden md:block w-56 bg-[#0f0f10] border-r border-white/10 text-white p-4"
+      >
+        <nav class="space-y-2">
+          <a href="/" class="block px-3 py-2 rounded hover:bg-white/10">Home</a>
+          <a
+            href="/tiket-saya"
+            class="block px-3 py-2 rounded hover:bg-white/10">Tiket Saya</a
+          >
+          <a href="/validate" class="block px-3 py-2 rounded hover:bg-white/10"
+            >Validate Tiket</a
+          >
+        </nav>
+      </aside>
+      <main class="flex-1">
+        <slot />
+      </main>
+    </div>
+    <script>
+      (function () {
+        try {
+          var path = location.pathname;
+          var isAuthPage = path === "/login" || path === "/register";
+          var token = localStorage.getItem("tb_auth_token");
+          if (!isAuthPage && !token && path !== "/") {
+            location.href = "/";
+          }
+          var sb = document.getElementById("sidebar");
+          if (sb) sb.style.display = token ? "block" : "none";
+
+          var raw = localStorage.getItem("tb_user");
+          var user = raw ? JSON.parse(raw) : null;
+          if (path === "/kasir") {
+            var role = user && user.role ? String(user.role).toLowerCase() : "";
+            if (!token || role !== "customer") {
+              location.href = "/";
+              return;
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
 </style>
